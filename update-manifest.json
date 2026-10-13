@@ -1,17 +1,17 @@
 {
   "schema": 1,
   "firmware": {
-    "version": "1.3.16",
+    "version": "1.3.20",
     "model": "DIY-EAF-ESP32",
     "protocol": 1,
-    "url": "https://raw.githubusercontent.com/VietNM127/EAF_Downloads/main/AutoFocus-1.3.16-ota.bin",
-    "size": 354944,
-    "crc32": "D661DE15",
-    "sha256": "9E770664CC4FBC8393DC4155EB8DCB9435F43A3B783A5AA40A2C5616FBFF57C3",
-    "notes": "Firmware 1.3.16 sửa thang dòng TMC2208 về VSENSE=0, giữ VREF, IRUN=31 và IHOLD=7. Với R110 và VREF xuất xưởng 0,57 V, dòng RMS ước tính khoảng 370–400 mA; không cần mở box hoặc chỉnh núm. Dòng tăng khoảng 1,8 lần so với VSENSE=1: kiểm tra tải, nhiệt motor/TMC và nguồn trên một box trước khi cập nhật đồng loạt. HBX, nội suy, hệ tọa độ và cấu hình đã lưu giữ nguyên. Nếu nóng bất thường hoặc motor kêu nhưng không quay, dừng và liên hệ người cung cấp."
+    "url": "https://raw.githubusercontent.com/VietNM127/EAF_Downloads/main/AutoFocus-1.3.20-ota.bin",
+    "size": 356912,
+    "crc32": "BEC8C877",
+    "sha256": "F07119410C0417105E299D3D46659B7C5794C69E8BC267035AEF6F1F70F15F23",
+    "notes": "1.3.20: hiệu chuẩn TMC2208 R100, chỉnh dòng UART 200–800 mA RMS (mặc định 400). Dùng driver 1.29.8; không cần chỉnh VREF. Giữ cấu hình, HBX và nội suy. Tăng dòng từng mức; kiểm tra nguồn và nhiệt, không coi 800 mA là an toàn cho mọi box."
   },
   "driver": {
-    "version": "1.29.5",
-    "url": "https://raw.githubusercontent.com/VietNM127/EAF_Downloads/main/DIY-EAF-ASCOM-Setup-1.29.5.exe"
+    "version": "1.29.8",
+    "url": "https://raw.githubusercontent.com/VietNM127/EAF_Downloads/main/DIY-EAF-ASCOM-Setup-1.29.8.exe"
   }
 }

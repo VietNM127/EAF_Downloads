@@ -4,19 +4,21 @@ Trang tải firmware, ASCOM driver và hướng dẫn sử dụng cho DIY EAF.
 
 ## Tải xuống
 
-- [ASCOM Driver 1.29.5](./DIY-EAF-ASCOM-Setup-1.29.5.exe)
+- [ASCOM Driver 1.29.8](./DIY-EAF-ASCOM-Setup-1.29.8.exe)
 - [Hướng dẫn sử dụng tiếng Việt](./USER_GUIDE_VI.md)
 
 ## Firmware hiện tại
 
-- [Firmware AutoFocus 1.3.16 OTA payload](./AutoFocus-1.3.16-ota.bin)
-- [Firmware AutoFocus 1.3.16 merged image](./AutoFocus-1.3.16-merged.bin)
+- [Firmware AutoFocus 1.3.20 OTA payload](./AutoFocus-1.3.20-ota.bin)
+- [Firmware AutoFocus 1.3.20 merged image](./AutoFocus-1.3.20-merged.bin)
 
-Firmware `1.3.16` sửa thang điều chỉnh dòng TMC2208: đặt `VSENSE=0`, giữ điều khiển bằng VREF, `IRUN=31` và `IHOLD=7` (giữ 25% khi được bật). Với module dùng điện trở R110 và VREF xuất xưởng `0,57 V`, dòng cuộn dây RMS ước tính khoảng `370–400 mA`; đây không phải số đo dòng thực tế. Cấu hình `VSENSE=1` trước đó cho dòng thấp hơn ở cùng VREF.
+Firmware `1.3.20` điều chỉnh dòng motor qua UART và hiệu chuẩn đúng điện trở sense **R100 (`0,10 Ω`)** của TMC2208 đang dùng. Thanh trượt `Motor current (RMS)` trong Setup cho phép đặt `200–800 mA`, mặc định `400 mA`. Chỉ khi bấm `Save & Apply` mới gửi dòng mới và lưu vào box; không cần mở box hoặc chỉnh núm VREF. Trong chế độ này VREF không còn quyết định dòng motor.
 
-Người dùng các box có cùng phần cứng và VREF `0,57 V` chỉ cần cập nhật firmware bằng `Firmware Update...` trong Setup; không cần mở box hoặc chỉnh núm VREF. Driver vẫn là `1.29.5`. Bản này không đổi vị trí, Maximum position, microstep, Speed, Top-speed delay hoặc cờ cổng phụ đã lưu.
+Cài driver `1.29.8`, sau đó dùng `Firmware Update...` trong Setup để cập nhật box lên `1.3.20`. Driver tự đọc manifest và tải OTA khi có bản mới hơn. Firmware `1.3.19` trước đó giả định R110 nên dòng danh nghĩa trên module R100 cao hơn số firmware tính khoảng `7,7%`; `1.3.20` sửa hệ số này, không mở rộng giới hạn thanh trượt. Mức dòng đã lưu, vị trí, Maximum position, microstep, Speed, Top-speed delay và cờ cổng phụ được giữ lại. Box chưa có cấu hình dòng dùng mặc định `400 mA`.
 
-Lưu ý phát hành: cùng VREF, dòng chạy tăng khoảng `1,8 lần` so với cấu hình `VSENSE=1`, nên motor/TMC có thể nóng hơn và nguồn USB chịu tải lớn hơn. Nhà phát triển cần thử tải focus thực tế, kiểm tra nhiệt và điện áp VM trên một box trước khi yêu cầu cập nhật đồng loạt. Sau cập nhật, nếu motor kêu nhưng không quay hoặc nóng bất thường, dừng chuyển động và liên hệ người cung cấp; không tự vặn VREF.
+`RMS_EST` trong log là dòng danh nghĩa tính từ thanh ghi và điện trở sense, không phải số đo thực tế. Dòng còn phụ thuộc dung sai linh kiện, điện áp nguồn và tốc độ/tải. Với R100, mức `400 mA` tương ứng khoảng `398 mA RMS`, mức `800 mA` khoảng `795 mA RMS` danh nghĩa do các nấc thanh ghi. Giới hạn `800 mA` không đảm bảo mọi cáp/cổng USB 5 V cấp đủ dòng hoặc mọi box tản nhiệt tốt. Bắt đầu ở `400 mA`, chỉ tăng từng mức khi cần, kiểm tra điện áp VM lúc chạy có tải và nhiệt motor/TMC ở nhiều tốc độ. Nếu nóng bất thường hoặc motor kêu nhưng không quay, dừng và kiểm tra nguồn/cơ khí; không tự vặn VREF.
+
+Driver `1.29.8` lưu thêm dòng đã chọn vào ASCOM Profile để mở Setup là thấy bản nhớ trên PC. Khi kết nối, dòng trong box vẫn là nguồn dữ liệu chính; giá trị nhớ không tự ghi đè box nếu người dùng chưa chỉnh thanh trượt. `Save & Apply` bị khóa khi chưa có thay đổi hoặc khi chỉnh rồi trả về giá trị ban đầu. `Reverse logical direction` áp dụng cả Manual Control; nút Set Position đã căn thẳng mép phải với hai nút bên dưới.
 
 Điều khiển núm xoay HBX/EC16 giữ nguyên từ bản `1.3.15` đã thử trên box:
 
@@ -27,7 +29,7 @@ Lưu ý phát hành: cùng VREF, dòng chạy tăng khoảng `1,8 lần` so vớ
 
 Lưu ý: trong chế độ quay liên tục, motor có thể quay thêm tối đa `1,5 giây` sau khi ngừng xoay núm. Luôn quan sát cơ cấu và tránh chạm giới hạn cơ khí. Muốn trở lại chỉnh từng nấc, chờ motor dừng rồi xoay các nấc cách nhau hơn `0,5 giây`.
 
-Bản này giữ hệ tọa độ `3200 UI step/vòng motor`, nội suy MicroPlyer và điều chỉnh dòng bằng VREF của TMC2208. HBX không thay đổi Speed đã lưu trong Setup và không can thiệp khi host đang di chuyển, calibration hoặc OTA.
+Bản này giữ hệ tọa độ `3200 UI step/vòng motor`, nội suy MicroPlyer và StealthChop chạy êm. HBX không thay đổi Speed đã lưu trong Setup và không can thiệp khi host đang di chuyển, calibration hoặc OTA.
 
 Box cũ không có cổng 3,5 mm tự mặc định tắt HBX khi cập nhật, người dùng không cần cấu hình. Box có cổng được nhà sản xuất bật sẵn; OTA giữ nguyên cờ này. Cảm biến nhiệt DS18B20 chưa được hỗ trợ trong bản này.
 

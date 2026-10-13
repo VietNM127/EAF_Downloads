@@ -4,11 +4,11 @@ Tài liệu này dành cho người dùng cuối. Nếu chỉ dùng focuser vớ
 
 Phiên bản khuyến nghị:
 
-- Firmware: `1.3.16`
-- Driver ASCOM: `1.29.5`
+- Firmware: `1.3.20`
+- Driver ASCOM: `1.29.8`
 - Tên thiết bị trong ASCOM Chooser: `Viet DIY Focuser`
 
-Firmware `1.3.16` sửa thang dòng motor cho các box có cùng phần cứng và VREF xuất xưởng `0,57 V`. Khi người cung cấp xác nhận bản cập nhật đã được kiểm tra tải và nhiệt, cập nhật qua `Firmware Update...` trong Setup. Không cần mở box hoặc chỉnh núm VREF; tọa độ và cấu hình đã lưu được giữ nguyên. Motor có thể nóng hơn do dòng chạy tăng; nếu nóng bất thường hoặc kêu nhưng không quay, dừng chuyển động và liên hệ người cung cấp.
+Firmware `1.3.20` chỉnh dòng motor bằng UART, tính đúng điện trở R100 của TMC2208. Driver `1.29.8` có thanh trượt dòng `200–800 mA RMS`, mặc định `400 mA`. Không cần mở box hoặc chỉnh núm VREF. Tọa độ và cấu hình đã lưu được giữ nguyên qua OTA; box chưa có cấu hình dòng sẽ dùng `400 mA`. Giữ StealthChop và nội suy để motor chạy êm. Nếu motor nóng bất thường hoặc kêu nhưng không quay, dừng và liên hệ người cung cấp.
 
 ## 1. Cài đặt
 
@@ -21,7 +21,7 @@ Cài ASCOM Platform trước nếu máy chưa có.
 Chạy file cài:
 
 ```text
-DIY-EAF-ASCOM-Setup-1.29.5.exe
+DIY-EAF-ASCOM-Setup-1.29.8.exe
 ```
 
 Sau khi cài xong, trong ASCOM Chooser sẽ có thiết bị:
@@ -51,15 +51,18 @@ Các mục chính:
 - `Auto-detect DIY EAF`: tự tìm thiết bị nếu không biết COM.
 - `Maximum position`: hành trình tối đa của focuser theo đơn vị UI step.
 - `Speed`: tốc độ chạy focuser.
+- `Motor current (RMS)`: thanh trượt đặt dòng motor, từ `200` đến `800 mA`, mặc định `400 mA`.
 - `Motor tuning (advanced)`: tùy chỉnh motor nâng cao.
 - `Reverse logical direction`: đảo chiều logic nếu chiều trong NINA bị ngược.
-- `Hold motor when idle (25%)`: giữ motor sau khi dừng bằng 25% dòng chạy.
+- `Hold motor when idle (~25%)`: giữ motor sau khi dừng bằng khoảng 25% dòng chạy.
 - `Set current position`: đặt vị trí hiện tại thành một giá trị logic.
 - `Calibrate Maximum Travel`: đo hành trình tối đa.
 - `Manual Control`: điều khiển tay để focus thô.
 - `Save & Apply`: lưu và áp dụng cấu hình.
 
-Nếu không thay đổi cấu hình, bấm `Save & Apply` sẽ đóng nhanh và không ghi lại firmware.
+Nếu không thay đổi cấu hình, `Save & Apply` bị khóa. Đổi một giá trị sẽ mở nút; trả tất cả về giá trị ban đầu sẽ khóa lại. Dùng `Cancel` hoặc nút đóng cửa sổ nếu không cần lưu.
+
+Setup hiện bản cấu hình đã lưu trong ASCOM Profile trên PC. Dòng motor được nhớ sau lần `Save & Apply`; nếu chưa có bản nhớ thì hiện mặc định `400 mA`. Khi kết nối, driver đọc dòng thực được cấu hình trong box và thay giá trị hiển thị nếu bạn chưa chỉnh thanh trượt. Bản nhớ trên PC không phải phép đo dòng và không tự ghi đè dòng trong box.
 
 ## 4. Thiết lập lần đầu
 
@@ -141,7 +144,19 @@ Khuyến nghị:
 - Dùng `1/32` nếu muốn motor mịn hơn.
 - Nếu motor yếu, kêu hoặc chạy không ổn, thử giảm về `1/16` hoặc tăng `Top-speed delay`.
 
-## 8. Speed và Top-speed delay
+## 8. Dòng motor, Speed và Top-speed delay
+
+### Motor current (RMS)
+
+Thanh trượt này đặt dòng chạy motor qua UART của TMC2208:
+
+- Phạm vi: `200–800 mA RMS`; mặc định `400 mA`.
+- Kéo thanh trượt chỉ đổi giá trị hiển thị; bấm `Save & Apply` mới áp dụng và lưu trong box.
+- Mức đã lưu vẫn được giữ khi ngắt nguồn hoặc cập nhật OTA.
+- VREF không còn quyết định dòng trong chế độ này; không cần tự vặn núm trên module.
+- Mức RMS là giá trị đặt. Thanh ghi có các nấc và dòng thực còn phụ thuộc linh kiện, nguồn, tốc độ và tải.
+
+Nếu tải focus thiếu lực, bắt đầu ở `400 mA` rồi thử tăng từng mức nhỏ, chẳng hạn `500` rồi `600 mA`. Dòng cao hơn làm tăng yêu cầu nguồn và nhiệt motor/TMC. Không coi mức tối đa `800 mA` là an toàn cho mọi nguồn USB hoặc mọi tải; cần kiểm tra cả điện áp VM khi chạy và nhiệt khi dùng lâu. Nếu motor kêu nhưng không quay hoặc nóng bất thường, dừng và kiểm tra nguồn/cơ khí trước khi tăng tiếp dòng.
 
 ### Speed
 
@@ -219,7 +234,7 @@ thì vị trí hiện tại được coi là zero.
 Nếu bật:
 
 ```text
-Hold motor when idle (25%)
+Hold motor when idle (~25%)
 ```
 
 motor sẽ được giữ nhẹ sau khi dừng, giúp tránh trượt vị trí.
@@ -281,6 +296,7 @@ Thử:
 - giảm `Speed`;
 - kiểm tra nguồn cấp;
 - kiểm tra khớp nối cơ khí;
+- nếu nguồn và cơ khí đã ổn nhưng thiếu lực, thử tăng nhẹ `Motor current (RMS)` rồi theo dõi nhiệt và điện áp khi chạy;
 
 ### Motor quay ngược
 
@@ -305,6 +321,7 @@ Với NEMA17 direct-drive:
 ```text
 Maximum position: 128000
 Speed: Normal
+Motor current (RMS): 400 mA
 Microsteps: 1/32
 Top-speed delay: 500 - 1000 us
 Hold motor when idle: tùy cơ khí
@@ -333,4 +350,5 @@ Khi báo lỗi, nên gửi kèm:
 - ảnh màn hình Setup;
 - microstep đang dùng;
 - top-speed delay;
+- mức `Motor current (RMS)` và điện áp VM–GND khi motor đang chạy, nếu đo được;
 - mô tả cơ khí: nối trực tiếp, pulley hay hộp số.
