@@ -9,10 +9,16 @@ Trang tải firmware, ASCOM driver và hướng dẫn sử dụng cho DIY EAF.
 
 ## Firmware hiện tại
 
-- [Firmware AutoFocus 1.3.15 OTA payload](./AutoFocus-1.3.15-ota.bin)
-- [Firmware AutoFocus 1.3.15 merged image](./AutoFocus-1.3.15-merged.bin)
+- [Firmware AutoFocus 1.3.16 OTA payload](./AutoFocus-1.3.16-ota.bin)
+- [Firmware AutoFocus 1.3.16 merged image](./AutoFocus-1.3.16-merged.bin)
 
-Firmware `1.3.15` hoàn thiện điều khiển núm xoay HBX/EC16:
+Firmware `1.3.16` sửa thang điều chỉnh dòng TMC2208: đặt `VSENSE=0`, giữ điều khiển bằng VREF, `IRUN=31` và `IHOLD=7` (giữ 25% khi được bật). Với module dùng điện trở R110 và VREF xuất xưởng `0,57 V`, dòng cuộn dây RMS ước tính khoảng `370–400 mA`; đây không phải số đo dòng thực tế. Cấu hình `VSENSE=1` trước đó cho dòng thấp hơn ở cùng VREF.
+
+Người dùng các box có cùng phần cứng và VREF `0,57 V` chỉ cần cập nhật firmware bằng `Firmware Update...` trong Setup; không cần mở box hoặc chỉnh núm VREF. Driver vẫn là `1.29.5`. Bản này không đổi vị trí, Maximum position, microstep, Speed, Top-speed delay hoặc cờ cổng phụ đã lưu.
+
+Lưu ý phát hành: cùng VREF, dòng chạy tăng khoảng `1,8 lần` so với cấu hình `VSENSE=1`, nên motor/TMC có thể nóng hơn và nguồn USB chịu tải lớn hơn. Nhà phát triển cần thử tải focus thực tế, kiểm tra nhiệt và điện áp VM trên một box trước khi yêu cầu cập nhật đồng loạt. Sau cập nhật, nếu motor kêu nhưng không quay hoặc nóng bất thường, dừng chuyển động và liên hệ người cung cấp; không tự vặn VREF.
+
+Điều khiển núm xoay HBX/EC16 giữ nguyên từ bản `1.3.15` đã thử trên box:
 
 - Chỉnh từng nấc riêng lẻ: motor đi `100 UI step/nấc` ở tốc độ `Normal`, rồi dừng. Quãng đi không đổi khi chọn microstep `1/8`, `1/16` hoặc `1/32`.
 - Có nấc tiếp theo cùng chiều trong vòng `0,5 giây`: chuyển sang quay liên tục, bắt đầu ở `Slowest`. Xoay nhanh nhiều nấc sẽ tăng dần đến `Fastest`.

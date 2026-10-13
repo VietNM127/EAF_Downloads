@@ -4,9 +4,11 @@ Tài liệu này dành cho người dùng cuối. Nếu chỉ dùng focuser vớ
 
 Phiên bản khuyến nghị:
 
-- Firmware: `1.2.10`
-- Driver ASCOM: `1.29.2`
+- Firmware: `1.3.16`
+- Driver ASCOM: `1.29.5`
 - Tên thiết bị trong ASCOM Chooser: `Viet DIY Focuser`
+
+Firmware `1.3.16` sửa thang dòng motor cho các box có cùng phần cứng và VREF xuất xưởng `0,57 V`. Khi người cung cấp xác nhận bản cập nhật đã được kiểm tra tải và nhiệt, cập nhật qua `Firmware Update...` trong Setup. Không cần mở box hoặc chỉnh núm VREF; tọa độ và cấu hình đã lưu được giữ nguyên. Motor có thể nóng hơn do dòng chạy tăng; nếu nóng bất thường hoặc kêu nhưng không quay, dừng chuyển động và liên hệ người cung cấp.
 
 ## 1. Cài đặt
 
@@ -19,7 +21,7 @@ Cài ASCOM Platform trước nếu máy chưa có.
 Chạy file cài:
 
 ```text
-DIY-EAF-ASCOM-Setup-1.29.2.exe
+DIY-EAF-ASCOM-Setup-1.29.5.exe
 ```
 
 Sau khi cài xong, trong ASCOM Chooser sẽ có thiết bị:
