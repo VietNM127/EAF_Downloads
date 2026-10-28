@@ -1,17 +1,17 @@
 {
   "schema": 1,
   "firmware": {
-    "version": "1.3.20",
+    "version": "1.3.23",
     "model": "DIY-EAF-ESP32",
     "protocol": 1,
-    "url": "https://raw.githubusercontent.com/VietNM127/EAF_Downloads/main/AutoFocus-1.3.20-ota.bin",
-    "size": 356912,
-    "crc32": "BEC8C877",
-    "sha256": "F07119410C0417105E299D3D46659B7C5794C69E8BC267035AEF6F1F70F15F23",
-    "notes": "1.3.20: hiệu chuẩn TMC2208 R100, chỉnh dòng UART 200–800 mA RMS (mặc định 400). Dùng driver 1.29.8; không cần chỉnh VREF. Giữ cấu hình, HBX và nội suy. Tăng dòng từng mức; kiểm tra nguồn và nhiệt, không coi 800 mA là an toàn cho mọi box."
+    "url": "https://raw.githubusercontent.com/VietNM127/EAF_Downloads/main/AutoFocus-1.3.23-ota.bin",
+    "size": 358592,
+    "crc32": "C9FF99C6",
+    "sha256": "F5CD6F85046611092184E2FBA69B83079CF3032ABF135B24F0373CB72F5B6CE1",
+    "notes": "1.3.23: sửa vị trí lẻ ở 1/8, thêm HBX Fine Step, giảm tốc độ quay liên tục theo tỷ lệ và dừng sau 0,5 giây; đảo chiều HBX. Driver 1.29.12 sửa Save HBX, phục hồi COM tối đa 15 giây. Giữ dòng UART R100 200–800 mA. Cắm HBX trước khi cấp nguồn."
   },
   "driver": {
-    "version": "1.29.8",
-    "url": "https://raw.githubusercontent.com/VietNM127/EAF_Downloads/main/DIY-EAF-ASCOM-Setup-1.29.8.exe"
+    "version": "1.29.12",
+    "url": "https://raw.githubusercontent.com/VietNM127/EAF_Downloads/main/DIY-EAF-ASCOM-Setup-1.29.12.exe"
   }
 }

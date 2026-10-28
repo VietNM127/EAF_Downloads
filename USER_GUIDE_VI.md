@@ -4,11 +4,13 @@ Tài liệu này dành cho người dùng cuối. Nếu chỉ dùng focuser vớ
 
 Phiên bản khuyến nghị:
 
-- Firmware: `1.3.20`
-- Driver ASCOM: `1.29.8`
+- Firmware: `1.3.23`
+- Driver ASCOM: `1.29.12`
 - Tên thiết bị trong ASCOM Chooser: `Viet DIY Focuser`
 
-Firmware `1.3.20` chỉnh dòng motor bằng UART, tính đúng điện trở R100 của TMC2208. Driver `1.29.8` có thanh trượt dòng `200–800 mA RMS`, mặc định `400 mA`. Không cần mở box hoặc chỉnh núm VREF. Tọa độ và cấu hình đã lưu được giữ nguyên qua OTA; box chưa có cấu hình dòng sẽ dùng `400 mA`. Giữ StealthChop và nội suy để motor chạy êm. Nếu motor nóng bất thường hoặc kêu nhưng không quay, dừng và liên hệ người cung cấp.
+Firmware `1.3.23` sửa Move tới vị trí lẻ ở microstep `1/8`, thêm cấu hình độ nhạy HBX và đảo riêng chiều HBX theo cách đấu hiện tại. Driver `1.29.12` sửa Save khi chỉ thay đổi HBX và thêm khoảng phục hồi COM tối đa `15 giây` để tránh NINA ngắt phiên ngay khi USB gián đoạn.
+
+Giữ cơ chế chỉnh dòng UART cho TMC2208 R100: `200–800 mA RMS`, mặc định `400 mA`, không cần chỉnh VREF. OTA giữ cấu hình đã lưu; StealthChop và nội suy vẫn được bật. Nếu motor nóng bất thường hoặc kêu nhưng không quay, dừng và liên hệ người cung cấp.
 
 ## 1. Cài đặt
 
@@ -21,7 +23,7 @@ Cài ASCOM Platform trước nếu máy chưa có.
 Chạy file cài:
 
 ```text
-DIY-EAF-ASCOM-Setup-1.29.8.exe
+DIY-EAF-ASCOM-Setup-1.29.12.exe
 ```
 
 Sau khi cài xong, trong ASCOM Chooser sẽ có thiết bị:
@@ -29,6 +31,15 @@ Sau khi cài xong, trong ASCOM Chooser sẽ có thiết bị:
 ```text
 Viet DIY Focuser
 ```
+
+### 1.3. Cập nhật driver và firmware
+
+Đây là hai phần cập nhật riêng:
+
+- Driver trên máy tính: thoát NINA và các ứng dụng đang dùng focuser, rồi chạy bộ cài `.exe` mới.
+- Firmware trong box: dùng `Firmware Update...` trong Setup. Cửa sổ tự kiểm tra bản mới và tải file OTA; chỉ cho cập nhật nếu bản phát hành mới hơn bản đang dùng. Nếu đã cùng phiên bản, trạng thái `Up to Date` hiện màu xanh và nút cập nhật bị khóa.
+
+Cài driver `1.29.12` trước, sau đó cập nhật firmware lên `1.3.23` nếu box còn chạy bản cũ. Giữ USB và nguồn trong suốt quá trình, không cắm/rút HBX lúc cập nhật. Khi báo đã tải xong firmware, chờ box khởi động lại rồi kết nối lại với NINA. Nút Firmware Update không tự cài driver `.exe`.
 
 ## 2. Kết nối với NINA
 
@@ -52,6 +63,7 @@ Các mục chính:
 - `Maximum position`: hành trình tối đa của focuser theo đơn vị UI step.
 - `Speed`: tốc độ chạy focuser.
 - `Motor current (RMS)`: thanh trượt đặt dòng motor, từ `200` đến `800 mA`, mặc định `400 mA`.
+- `HBX fine step`: quãng đi mỗi nấc núm HBX, nhập số chẵn từ `2` đến `1000 UI step`, mặc định `100`; đồng thời điều chỉnh tốc độ quay liên tục theo tỷ lệ.
 - `Motor tuning (advanced)`: tùy chỉnh motor nâng cao.
 - `Reverse logical direction`: đảo chiều logic nếu chiều trong NINA bị ngược.
 - `Hold motor when idle (~25%)`: giữ motor sau khi dừng bằng khoảng 25% dòng chạy.
@@ -62,7 +74,7 @@ Các mục chính:
 
 Nếu không thay đổi cấu hình, `Save & Apply` bị khóa. Đổi một giá trị sẽ mở nút; trả tất cả về giá trị ban đầu sẽ khóa lại. Dùng `Cancel` hoặc nút đóng cửa sổ nếu không cần lưu.
 
-Setup hiện bản cấu hình đã lưu trong ASCOM Profile trên PC. Dòng motor được nhớ sau lần `Save & Apply`; nếu chưa có bản nhớ thì hiện mặc định `400 mA`. Khi kết nối, driver đọc dòng thực được cấu hình trong box và thay giá trị hiển thị nếu bạn chưa chỉnh thanh trượt. Bản nhớ trên PC không phải phép đo dòng và không tự ghi đè dòng trong box.
+Setup hiện bản cấu hình đã lưu trong ASCOM Profile trên PC. Dòng motor và HBX được nhớ sau lần `Save & Apply`; nếu chưa có bản nhớ thì mặc định là `400 mA` và `100 UI step/nấc`. Khi kết nối, driver đọc cấu hình thực trong box và đồng bộ các giá trị bạn chưa chỉnh. Bản nhớ trên PC không phải phép đo dòng và không tự ghi đè cấu hình trong box. `HBX fine step` không bật cổng phụ cho box không có HBX; khi xác định box không hỗ trợ hoặc chưa bật cổng, mục này bị khóa.
 
 ## 4. Thiết lập lần đầu
 
@@ -138,6 +150,8 @@ NINA vẫn dùng như cũ
 
 Microstep chỉ làm motor chạy mịn hơn hoặc thô hơn ở bên trong. TMC2208 còn tự nội suy dòng pha lên 1/256 microstep để giảm rung; nội suy không đổi số xung, vị trí, hành trình hoặc thời gian di chuyển mà người dùng nhìn thấy.
 
+Ở `1/8`, một xung vật lý đi được `2 UI step`. Khi yêu cầu vị trí lẻ như `1001`, firmware đến vị trí vật lý gần nhất và báo hoàn tất ở đúng `1001` trên UI; sai số cơ khí do làm tròn tối đa `1 UI step`. Đây không phải thêm một xung vật lý nửa bước, và gửi lại cùng đích không tích lũy sai số. Bạn vẫn có thể dùng các đích lẻ bình thường, không bị kẹt chờ Move hoàn tất.
+
 Khuyến nghị:
 
 - Dùng mặc định nếu focuser đã chạy ổn.
@@ -204,6 +218,28 @@ Tốc độ trong Manual Control chỉ có tác dụng tạm thời trong cửa 
 Manual Control mặc định mở ở mức `Slowest` để tránh motor bị stall hoặc chạy quá tay. Chỉ tăng lên `Normal`, `Fast` hoặc `Fastest` khi đã chắc chắn motor quay ổn dưới tải.
 
 Luôn quan sát focuser khi chạy tay. Không giữ nút đến khi cơ khí chạm hard stop.
+
+### Núm xoay HBX/EC16
+
+Chỉ áp dụng cho box có cổng HBX đã được nhà sản xuất bật sẵn. Box cũ không có cổng vẫn mặc định tắt sau OTA; người dùng không cần cấu hình thêm. Cảm biến nhiệt chưa được hỗ trợ.
+
+Trong Setup, chỉnh `HBX fine step` rồi bấm `Save & Apply`:
+
+- Nhập số chẵn `2–1000 UI step/nấc`; mặc định `100`.
+- Kính hành trình ngắn có thể bắt đầu với `10` hoặc `20`, rồi tăng/giảm theo trải nghiệm. Đây chỉ là mức thử, không thay thế việc quan sát giới hạn hành trình.
+- Chỉ thay đổi HBX cũng bật nút Save, kể cả nhập bằng bàn phím trước khi chuyển sang mục khác.
+- Giá trị được lưu trong box; PC nhớ lại để hiển thị khi mở Setup chưa kết nối. Khi kết nối, cấu hình trong box là dữ liệu chính.
+
+Cách dùng:
+
+- Xoay từng nấc riêng lẻ: motor đi đúng quãng đã đặt ở tốc độ `Normal`, rồi dừng. Quãng đi không đổi theo microstep.
+- Xoay tiếp cùng chiều trong vòng `0,5 giây`: chuyển sang quay liên tục; xoay nhanh nhiều nấc sẽ tăng dần mức tốc độ. Khoảng `40` nấc nhanh sau nấc đầu đạt mức yêu cầu `Fastest`.
+- Tốc độ quay liên tục tự thay đổi theo tỷ lệ `HBX fine step / 100`, không vượt trần `Fastest` theo Top-speed delay. Giảm từ `100` xuống `20` thì quãng mỗi nấc còn `1/5`, tốc độ yêu cầu khi quay liên tục cũng còn khoảng `1/5`. Không có mục Coarse Step riêng.
+- Khi ngừng xoay liên tục, motor dừng sau khoảng `0,5 giây`. Mức tốc độ được nhớ trong `1,5 giây` để lấy lại nhịp tay; xoay lại cùng chiều trong khoảng này sẽ tăng tốc mượt lên mức đã nhớ. Nghỉ lâu hơn hoặc đảo chiều sẽ bắt đầu lại bằng nấc chỉnh tinh.
+
+Timeout `0,5 giây` chỉ áp dụng cho quay liên tục; một nấc chỉnh tinh vẫn hoàn thành quãng đã đặt. HBX không thay đổi Speed đã lưu trong Setup, không can thiệp khi NINA đang Move, Calibration hoặc OTA. Firmware `1.3.23` đã đảo riêng chiều HBX theo cách đấu dây hiện tại; không dùng tùy chọn Reverse của NINA để đảo chiều núm HBX.
+
+Cắm HBX trước khi cấp nguồn cho box. Tránh cắm/rút HBX khi box đang được cấp nguồn. Xem cách phục hồi COM ở phần lỗi thường gặp nếu NINA mất kết nối.
 
 ## 10. Set current position
 
@@ -280,6 +316,12 @@ Kiểm tra:
 - driver có đúng là `Viet DIY Focuser` không.
 
 Nếu không biết COM, tick `Auto-detect DIY EAF`.
+
+### Position đứng yên hoặc NINA báo mất kết nối sau khi cắm/rút HBX
+
+Driver `1.29.12` giữ phiên điều khiển trong khoảng phục hồi tối đa `15 giây` nếu USB/COM gián đoạn. Khi cổng cũ trở lại và handshake hợp lệ, driver đọc lại cấu hình và tiếp tục cập nhật Position. Lệnh Move bị lỗi không được tự gửi lại; chỉ ra lệnh mới sau khi đã xác nhận kết nối và vị trí.
+
+Nếu sau khoảng này vẫn không phục hồi, chờ cổng COM xuất hiện ổn định rồi Connect lại trên NINA. Nếu box khởi động lại trong lúc motor chạy, kiểm tra `Approx position` và xác nhận lại tọa độ khi cần. Cơ chế phục hồi phần mềm không bảo đảm ngăn được việc USB mất kết nối do nguồn hoặc tiếp xúc jack; nên cắm HBX trước khi cấp nguồn.
 
 ### Motor kêu nhưng không quay
 
