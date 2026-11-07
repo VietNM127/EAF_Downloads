@@ -1,17 +1,17 @@
 {
   "schema": 1,
   "firmware": {
-    "version": "1.3.23",
+    "version": "1.3.24",
     "model": "DIY-EAF-ESP32",
     "protocol": 1,
-    "url": "https://raw.githubusercontent.com/VietNM127/EAF_Downloads/main/AutoFocus-1.3.23-ota.bin",
-    "size": 358592,
-    "crc32": "C9FF99C6",
-    "sha256": "F5CD6F85046611092184E2FBA69B83079CF3032ABF135B24F0373CB72F5B6CE1",
-    "notes": "1.3.23: sửa vị trí lẻ ở 1/8, thêm HBX Fine Step, giảm tốc độ quay liên tục theo tỷ lệ và dừng sau 0,5 giây; đảo chiều HBX. Driver 1.29.12 sửa Save HBX, phục hồi COM tối đa 15 giây. Giữ dòng UART R100 200–800 mA. Cắm HBX trước khi cấp nguồn."
+    "url": "https://raw.githubusercontent.com/VietNM127/EAF_Downloads/main/AutoFocus-1.3.24-ota.bin",
+    "size": 366096,
+    "crc32": "1841D545",
+    "sha256": "C254A21B6A7A17025F692B8D33F9D3D161E1CF5CCF34B7232CF56D32441E4962",
+    "notes": "1.3.24: GPTimer giảm tiếng gõ giữa hành trình; giữ checkpoint NVS, vị trí lẻ 1/8, HBX và dòng UART 200–800 mA. Driver 1.29.13 sửa Manual lệch Maximum và báo Halt. Cắm HBX trước khi cấp nguồn."
   },
   "driver": {
-    "version": "1.29.12",
-    "url": "https://raw.githubusercontent.com/VietNM127/EAF_Downloads/main/DIY-EAF-ASCOM-Setup-1.29.12.exe"
+    "version": "1.29.13",
+    "url": "https://raw.githubusercontent.com/VietNM127/EAF_Downloads/main/DIY-EAF-ASCOM-Setup-1.29.13.exe"
   }
 }

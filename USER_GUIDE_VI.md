@@ -4,11 +4,11 @@ Tài liệu này dành cho người dùng cuối. Nếu chỉ dùng focuser vớ
 
 Phiên bản khuyến nghị:
 
-- Firmware: `1.3.23`
-- Driver ASCOM: `1.29.12`
+- Firmware: `1.3.24`
+- Driver ASCOM: `1.29.13`
 - Tên thiết bị trong ASCOM Chooser: `Viet DIY Focuser`
 
-Firmware `1.3.23` sửa Move tới vị trí lẻ ở microstep `1/8`, thêm cấu hình độ nhạy HBX và đảo riêng chiều HBX theo cách đấu hiện tại. Driver `1.29.12` sửa Save khi chỉ thay đổi HBX và thêm khoảng phục hồi COM tối đa `15 giây` để tránh NINA ngắt phiên ngay khi USB gián đoạn.
+Firmware `1.3.24` sửa nguồn ngắt nhịp STEP gây tiếng gõ giữa hành trình bằng bộ phát xung timer, vẫn giữ checkpoint vị trí để khôi phục sau gián đoạn. Giữ các tính năng vị trí lẻ ở `1/8`, độ nhạy HBX và chiều núm đã có. Driver `1.29.13` sửa Manual Control khi giới hạn Setup lệch với box và tránh báo nhầm lỗi Position thành Stop failed. OTA giữ nguyên cấu hình đã lưu, không yêu cầu đổi phần cứng hoặc tăng dòng motor.
 
 Giữ cơ chế chỉnh dòng UART cho TMC2208 R100: `200–800 mA RMS`, mặc định `400 mA`, không cần chỉnh VREF. OTA giữ cấu hình đã lưu; StealthChop và nội suy vẫn được bật. Nếu motor nóng bất thường hoặc kêu nhưng không quay, dừng và liên hệ người cung cấp.
 
@@ -23,7 +23,7 @@ Cài ASCOM Platform trước nếu máy chưa có.
 Chạy file cài:
 
 ```text
-DIY-EAF-ASCOM-Setup-1.29.12.exe
+DIY-EAF-ASCOM-Setup-1.29.13.exe
 ```
 
 Sau khi cài xong, trong ASCOM Chooser sẽ có thiết bị:
@@ -39,7 +39,7 @@ Viet DIY Focuser
 - Driver trên máy tính: thoát NINA và các ứng dụng đang dùng focuser, rồi chạy bộ cài `.exe` mới.
 - Firmware trong box: dùng `Firmware Update...` trong Setup. Cửa sổ tự kiểm tra bản mới và tải file OTA; chỉ cho cập nhật nếu bản phát hành mới hơn bản đang dùng. Nếu đã cùng phiên bản, trạng thái `Up to Date` hiện màu xanh và nút cập nhật bị khóa.
 
-Cài driver `1.29.12` trước, sau đó cập nhật firmware lên `1.3.23` nếu box còn chạy bản cũ. Giữ USB và nguồn trong suốt quá trình, không cắm/rút HBX lúc cập nhật. Khi báo đã tải xong firmware, chờ box khởi động lại rồi kết nối lại với NINA. Nút Firmware Update không tự cài driver `.exe`.
+Cài driver `1.29.13` trước, sau đó cập nhật firmware lên `1.3.24` nếu box còn chạy bản cũ. Giữ USB và nguồn trong suốt quá trình, không cắm/rút HBX lúc cập nhật. Khi báo đã tải xong firmware, chờ box khởi động lại rồi kết nối lại với NINA. Nút Firmware Update không tự cài driver `.exe`.
 
 ## 2. Kết nối với NINA
 
@@ -216,6 +216,10 @@ Motor chỉ chạy khi giữ nút. Nhả nút để dừng.
 Tốc độ trong Manual Control chỉ có tác dụng tạm thời trong cửa sổ này. Nó không lưu vào setup và không ghi đè tốc độ chính của focuser.
 
 Manual Control mặc định mở ở mức `Slowest` để tránh motor bị stall hoặc chạy quá tay. Chỉ tăng lên `Normal`, `Fast` hoặc `Fastest` khi đã chắc chắn motor quay ổn dưới tải.
+
+Driver `1.29.13` hiển thị cả `ASCOM max` và `box max`. Nếu hai giới hạn khác nhau, chỉ cho di chuyển theo chiều về zero của box; chiều ra ngoài tạm khóa, kể cả khi bật Reverse. Không có một Maximum cố định chung cho mọi sản phẩm. Xác nhận hành trình đúng của box đang dùng, đưa về vị trí thích hợp (nên về zero trước khi giảm Maximum nếu đang ở ngoài vùng muốn đặt), đóng Manual rồi Save & Apply giới hạn đã chọn. Khi phát hiện lệch, Save & Apply được bật để đồng bộ dù con số trên Setup chưa thay đổi. Không tự nâng giới hạn chỉ để bỏ cảnh báo.
+
+Nếu Halt đã thành công nhưng đọc Position lỗi, thông báo sẽ nói motor đã dừng và lỗi đọc vị trí riêng; không báo nhầm Stop failed.
 
 Luôn quan sát focuser khi chạy tay. Không giữ nút đến khi cơ khí chạm hard stop.
 
