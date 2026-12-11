@@ -1,17 +1,31 @@
 {
   "schema": 1,
   "firmware": {
-    "version": "1.3.24",
+    "version": "1.3.30",
     "model": "DIY-EAF-ESP32",
     "protocol": 1,
-    "url": "https://raw.githubusercontent.com/VietNM127/EAF_Downloads/main/AutoFocus-1.3.24-ota.bin",
-    "size": 366096,
-    "crc32": "1841D545",
-    "sha256": "C254A21B6A7A17025F692B8D33F9D3D161E1CF5CCF34B7232CF56D32441E4962",
-    "notes": "1.3.24: GPTimer giảm tiếng gõ giữa hành trình; giữ checkpoint NVS, vị trí lẻ 1/8, HBX và dòng UART 200–800 mA. Driver 1.29.13 sửa Manual lệch Maximum và báo Halt. Cắm HBX trước khi cấp nguồn."
+    "url": "https://raw.githubusercontent.com/VietNM127/EAF_Downloads/main/AutoFocus-ESP32C3-1.3.30-ota.bin",
+    "size": 371632,
+    "crc32": "92C983CD",
+    "sha256": "6943B0187C55F300371C8B49C696C44F674FE08F2100A83901F8AB86CDAABEED",
+    "notes": "C3: NEMA17 và 35YF120 dùng 3200 bước UI/vòng trục ra. Cố định top-speed delay theo motor, cập nhật ramp cho hộp số."
   },
+  "firmwares": [
+    {
+      "version": "0.3.4",
+      "model": "DIY-EAF-ESP32S3-V2",
+      "chip": "ESP32-S3",
+      "format": "EAFV2OTA",
+      "protocol": 1,
+      "url": "https://raw.githubusercontent.com/VietNM127/EAF_Downloads/main/AutoFocus-ESP32S3-0.3.4-ota.bin",
+      "size": 482528,
+      "crc32": "082EDF1B",
+      "sha256": "AE28A4BB3E214097609B7BC3AE4287B3EC2A7752B8EA4627B2D6853FFEFC3732",
+      "notes": "ESP32-S3 V2: ASIAIR đọc và đặt Limit theo Maximum của box; hỗ trợ lưu Backlash. Cập nhật qua Firmware Update trong NINA."
+    }
+  ],
   "driver": {
-    "version": "1.29.13",
-    "url": "https://raw.githubusercontent.com/VietNM127/EAF_Downloads/main/DIY-EAF-ASCOM-Setup-1.29.13.exe"
+    "version": "1.29.17",
+    "url": "https://raw.githubusercontent.com/VietNM127/EAF_Downloads/main/DIY-EAF-ASCOM-Setup-1.29.17.exe"
   }
 }

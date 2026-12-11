@@ -4,13 +4,11 @@ Tài liệu này dành cho người dùng cuối. Nếu chỉ dùng focuser vớ
 
 Phiên bản khuyến nghị:
 
-- Firmware: `1.3.24`
-- Driver ASCOM: `1.29.13`
+- Firmware ESP32-C3: `1.3.30`; ESP32-S3 V2: `0.3.4`.
+- Driver ASCOM: `1.29.17` (dùng chung hai loại box).
 - Tên thiết bị trong ASCOM Chooser: `Viet DIY Focuser`
 
-Firmware `1.3.24` sửa nguồn ngắt nhịp STEP gây tiếng gõ giữa hành trình bằng bộ phát xung timer, vẫn giữ checkpoint vị trí để khôi phục sau gián đoạn. Giữ các tính năng vị trí lẻ ở `1/8`, độ nhạy HBX và chiều núm đã có. Driver `1.29.13` sửa Manual Control khi giới hạn Setup lệch với box và tránh báo nhầm lỗi Position thành Stop failed. OTA giữ nguyên cấu hình đã lưu, không yêu cầu đổi phần cứng hoặc tăng dòng motor.
-
-Giữ cơ chế chỉnh dòng UART cho TMC2208 R100: `200–800 mA RMS`, mặc định `400 mA`, không cần chỉnh VREF. OTA giữ cấu hình đã lưu; StealthChop và nội suy vẫn được bật. Nếu motor nóng bất thường hoặc kêu nhưng không quay, dừng và liên hệ người cung cấp.
+C3 1.3.30 dùng cùng tọa độ cho NEMA17 và 35YF120: 3200 bước UI mỗi vòng trục ra, với tốc độ giới hạn theo motor. S3 0.3.4 bổ sung Limit và Backlash cho ASIAIR. Driver dùng chung cho hai board; chức năng hiệu chuẩn nằm trong Manual Control.
 
 ## 1. Cài đặt
 
@@ -23,7 +21,7 @@ Cài ASCOM Platform trước nếu máy chưa có.
 Chạy file cài:
 
 ```text
-DIY-EAF-ASCOM-Setup-1.29.13.exe
+DIY-EAF-ASCOM-Setup-1.29.17.exe
 ```
 
 Sau khi cài xong, trong ASCOM Chooser sẽ có thiết bị:
@@ -39,7 +37,7 @@ Viet DIY Focuser
 - Driver trên máy tính: thoát NINA và các ứng dụng đang dùng focuser, rồi chạy bộ cài `.exe` mới.
 - Firmware trong box: dùng `Firmware Update...` trong Setup. Cửa sổ tự kiểm tra bản mới và tải file OTA; chỉ cho cập nhật nếu bản phát hành mới hơn bản đang dùng. Nếu đã cùng phiên bản, trạng thái `Up to Date` hiện màu xanh và nút cập nhật bị khóa.
 
-Cài driver `1.29.13` trước, sau đó cập nhật firmware lên `1.3.24` nếu box còn chạy bản cũ. Giữ USB và nguồn trong suốt quá trình, không cắm/rút HBX lúc cập nhật. Khi báo đã tải xong firmware, chờ box khởi động lại rồi kết nối lại với NINA. Nút Firmware Update không tự cài driver `.exe`.
+Cài driver `1.29.17` trước. Trong NINA, **Firmware Update** tự chọn bản theo model: C3 và S3 dùng hai gói khác nhau. Không nạp file merged qua nút này. Giữ USB và nguồn trong suốt quá trình, không cắm/rút HBX lúc cập nhật. Chờ box khởi động lại rồi kết nối lại với NINA. Nút Firmware Update không tự cài driver `.exe`.
 
 ## 2. Kết nối với NINA
 
@@ -62,13 +60,13 @@ Các mục chính:
 - `Auto-detect DIY EAF`: tự tìm thiết bị nếu không biết COM.
 - `Maximum position`: hành trình tối đa của focuser theo đơn vị UI step.
 - `Speed`: tốc độ chạy focuser.
-- `Motor current (RMS)`: thanh trượt đặt dòng motor, từ `200` đến `800 mA`, mặc định `400 mA`.
+- `Motor current (RMS)`: thanh trượt đặt dòng chạy trong giới hạn của profile motor.
 - `HBX fine step`: quãng đi mỗi nấc núm HBX, nhập số chẵn từ `2` đến `1000 UI step`, mặc định `100`; đồng thời điều chỉnh tốc độ quay liên tục theo tỷ lệ.
-- `Motor tuning (advanced)`: tùy chỉnh motor nâng cao.
+- `Microsteps`: chọn độ chia bước motor.
 - `Reverse logical direction`: đảo chiều logic nếu chiều trong NINA bị ngược.
 - `Hold motor when idle (~25%)`: giữ motor sau khi dừng bằng khoảng 25% dòng chạy.
 - `Set current position`: đặt vị trí hiện tại thành một giá trị logic.
-- `Calibrate Maximum Travel`: đo hành trình tối đa.
+- `Manual Control → Calibrate`: đo hành trình tối đa.
 - `Manual Control`: điều khiển tay để focus thô.
 - `Save & Apply`: lưu và áp dụng cấu hình.
 
@@ -98,13 +96,13 @@ Lúc này vị trí hiện tại được coi là điểm zero.
 
 Chức năng này dùng để đo hành trình focus tối đa.
 
-1. Bấm `Calibrate Maximum Travel`.
+1. Mở `Manual Control`, tìm nhóm `Calibrate`.
 2. Đảm bảo focuser đang ở điểm zero hoặc gần zero.
 3. Bấm `Set Zero`.
 4. Giữ nút `Hold to Move Out`.
 5. Quan sát cơ khí khi focuser chạy ra ngoài.
 6. Nhả nút trước khi chạm hard stop.
-7. Khi thấy giá trị `Current travel` phù hợp, bấm `Use Current as Maximum`.
+7. Bấm `Use Current as Maximum`, đóng Manual Control rồi bấm `Save & Apply` để ghi Maximum mới vào box.
 
 Khuyến nghị: không nên lấy sát điểm kẹt cơ khí. Nên giảm nhẹ Maximum position để tránh motor đẩy tới hard stop.
 
@@ -128,11 +126,11 @@ Ví dụ:
 | 20 vòng | 64000 |
 | 40 vòng | 128000 |
 
-Lưu ý: đây là giá trị cho direct-drive, tức motor nối trực tiếp với núm focus. Nếu dùng pulley, dây curoa hoặc hộp số thì số step mỗi vòng núm focus sẽ thay đổi.
+Các ví dụ giả định trục ra nối thẳng với núm focus. Profile 35YF120 đã tính hộp số bên trong; chỉ cần tính thêm nếu có truyền động ngoài với tỷ số khác 1:1.
 
 ## 7. Microsteps
 
-Trong `Motor tuning (advanced)`, có thể chọn:
+Trong Setup, mục `Microsteps` cho phép chọn:
 
 - `1/8`
 - `1/16`
@@ -156,7 +154,7 @@ Khuyến nghị:
 
 - Dùng mặc định nếu focuser đã chạy ổn.
 - Dùng `1/32` nếu muốn motor mịn hơn.
-- Nếu motor yếu, kêu hoặc chạy không ổn, thử giảm về `1/16` hoặc tăng `Top-speed delay`.
+- Nếu motor yếu, kêu hoặc chạy không ổn, thử giảm về `1/16` hoặc giảm `Speed` với NEMA17.
 
 ## 8. Dòng motor, Speed và Top-speed delay
 
@@ -164,13 +162,13 @@ Khuyến nghị:
 
 Thanh trượt này đặt dòng chạy motor qua UART của TMC2208:
 
-- Phạm vi: `200–800 mA RMS`; mặc định `400 mA`.
+- NEMA17: `200–800 mA RMS`, mặc định `400 mA`; 35YF120: `200–280 mA RMS`, mặc định `200 mA`.
 - Kéo thanh trượt chỉ đổi giá trị hiển thị; bấm `Save & Apply` mới áp dụng và lưu trong box.
 - Mức đã lưu vẫn được giữ khi ngắt nguồn hoặc cập nhật OTA.
 - VREF không còn quyết định dòng trong chế độ này; không cần tự vặn núm trên module.
 - Mức RMS là giá trị đặt. Thanh ghi có các nấc và dòng thực còn phụ thuộc linh kiện, nguồn, tốc độ và tải.
 
-Nếu tải focus thiếu lực, bắt đầu ở `400 mA` rồi thử tăng từng mức nhỏ, chẳng hạn `500` rồi `600 mA`. Dòng cao hơn làm tăng yêu cầu nguồn và nhiệt motor/TMC. Không coi mức tối đa `800 mA` là an toàn cho mọi nguồn USB hoặc mọi tải; cần kiểm tra cả điện áp VM khi chạy và nhiệt khi dùng lâu. Nếu motor kêu nhưng không quay hoặc nóng bất thường, dừng và kiểm tra nguồn/cơ khí trước khi tăng tiếp dòng.
+Với NEMA17, nếu tải focus thiếu lực, bắt đầu ở `400 mA` rồi thử tăng từng mức nhỏ, chẳng hạn `500` rồi `600 mA`. Dòng cao hơn làm tăng yêu cầu nguồn và nhiệt motor/TMC. Không coi mức tối đa `800 mA` là an toàn cho mọi nguồn USB hoặc mọi tải; cần kiểm tra cả điện áp VM khi chạy và nhiệt khi dùng lâu. Nếu motor kêu nhưng không quay hoặc nóng bất thường, dừng và kiểm tra nguồn/cơ khí trước khi tăng tiếp dòng.
 
 ### Speed
 
@@ -183,18 +181,7 @@ Khuyến nghị:
 
 ### Top-speed delay
 
-Mục này nằm trong `Motor tuning (advanced)`.
-
-- Số nhỏ hơn: motor chạy nhanh hơn.
-- Số lớn hơn: motor chạy chậm hơn, dễ ổn định hơn.
-
-Giá trị khuyến nghị:
-
-```text
-500 - 1000 us
-```
-
-Nếu motor kêu, giật hoặc mất bước, hãy tăng giá trị này.
+Driver không có ô chỉnh top-speed delay. Ở 1/16, firmware cố định NEMA17 ở 650 µs tại Fastest; 35YF120 dùng 130 µs cho cả năm mức Move. Chọn Speed để thay đổi tốc độ Move của NEMA17.
 
 ## 9. Manual Control
 
@@ -305,7 +292,7 @@ Bạn vẫn có thể dùng tiếp, nhưng nếu cảnh báo xuất hiện nhi�
 
 1. Đưa focuser về một vị trí đã biết.
 2. Dùng `Set Position`.
-3. Hoặc chạy lại `Calibrate Maximum Travel`.
+3. Hoặc hiệu chuẩn lại trong `Manual Control → Calibrate`.
 
 ## 13. Lỗi thường gặp
 
@@ -338,7 +325,7 @@ Nguyên nhân có thể:
 
 Thử:
 
-- tăng `Top-speed delay`;
+- kiểm tra đã chọn đúng profile motor;
 - giảm `Speed`;
 - kiểm tra nguồn cấp;
 - kiểm tra khớp nối cơ khí;
@@ -369,21 +356,21 @@ Maximum position: 128000
 Speed: Normal
 Motor current (RMS): 400 mA
 Microsteps: 1/32
-Top-speed delay: 500 - 1000 us
+Top-speed delay: cố định theo profile
 Hold motor when idle: tùy cơ khí
 ```
 
 Nếu motor chạy quá nhanh:
 
 ```text
-Tăng Top-speed delay
+Kiểm tra profile motor
 ```
 
 Nếu motor yếu hoặc kêu:
 
 ```text
 Giảm Speed
-Tăng Top-speed delay
+Kiểm tra profile motor
 Kiểm tra nguồn
 ```
 

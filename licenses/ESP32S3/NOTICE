@@ -1,0 +1,23 @@
+ZWO-EAF-Proxy
+Copyright 2026 Gilles Morain
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+ZWO, ASIAIR and EAF are trademarks of ZWO. This project is not affiliated with,
+endorsed by, or supported by them. The names identify the hardware this software
+interoperates with, nothing more.
+
+The EAF protocol implemented here was derived from USB captures of a real device.
+Reverse engineering an interface for the sole purpose of interoperability is
+permitted in the EU under Directive 2009/24/EC Art. 6. This project reimplements
+an interface. It contains no ZWO firmware, SDK binaries, or code.
+
+This software drives motors attached to optical equipment, and flashing it
+replaces a device's identity on a USB bus. It is provided without warranty of any
+kind; see sections 7 and 8 of LICENSE.
+
+DIY EAF V2 modifications (2026): Arduino ESP32-S3 HID/CDC adapter, signed DIY
+OTA, bounded real-motor mailbox, bounds/interlock checks and offline tests.
+The motor/ subtree derives from the project's C3 motion core under MIT;
+see motor/LICENSE-MOTION and motor/README.md. The original C3 firmware remains
+separate and is not modified or replaced by this S3 prototype.
